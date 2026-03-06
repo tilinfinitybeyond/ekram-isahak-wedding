@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ekram's & Isahak's Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Playfair Display',serif;
+background:linear-gradient(#f7f1fb,#efe6f6);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* PETALS */
+
+.petal{
+position:absolute;
+width:14px;
+height:14px;
+background:#c8a3e4;
+border-radius:50% 70% 60% 70%;
+opacity:.8;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-50px) rotate(0deg)}
+100%{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* SCENE */
+
+.scene{
+perspective:1400px;
+}
+
+/* ENVELOPE */
+
+.envelope{
+position:relative;
+width:340px;
+height:220px;
+transform-style:preserve-3d;
+cursor:pointer;
+}
+
+/* BODY */
+
+.body{
+position:absolute;
+width:100%;
+height:100%;
+background:white;
+border-radius:8px;
+box-shadow:0 25px 60px rgba(0,0,0,.25);
+z-index:2;
+}
+
+/* FLAP */
+
+.flap{
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#d2b3ef,#f0e3fb);
+clip-path:polygon(0 0,100% 0,50% 60%);
+transform-origin:top;
+transition:transform 1.5s ease;
+z-index:3;
+}
+
+/* PURPLE WAX SEAL */
+
+.seal{
+position:absolute;
+width:50px;
+height:50px;
+background:#7b4da6;
+border-radius:50%;
+top:90px;
+left:50%;
+transform:translateX(-50%);
+box-shadow:0 4px 10px rgba(0,0,0,.35);
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:14px;
+transition:.6s;
+z-index:5;
+}
+
+/* INVITATION */
+
+.invite{
+position:absolute;
+width:360px;
+height:420px;
+background:#fffdf9;
+border-radius:12px;
+box-shadow:0 40px 100px rgba(0,0,0,.4);
+left:50%;
+top:60%;
+transform:translate(-50%,120%) rotateX(20deg);
+transition:1.5s ease;
+padding:50px 40px;
+text-align:center;
+z-index:10;
+}
+
+/* GOLD TITLE */
+
+.gold{
+font-family:'Great Vibes',cursive;
+font-size:48px;
+background:linear-gradient(45deg,#caa84c,#fff2b3,#caa84c);
+background-size:200%;
+-webkit-background-clip:text;
+color:transparent;
+animation:gold 6s linear infinite;
+}
+
+@keyframes gold{
+0%{background-position:0%}
+100%{background-position:200%}
+}
+
+/* DETAILS BUTTON */
+
+.details-btn{
+display:inline-block;
+margin-top:30px;
+padding:14px 28px;
+font-size:16px;
+text-decoration:none;
+border-radius:40px;
+background:linear-gradient(45deg,#7b4da6,#caa84c);
+color:white;
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+transition:all .35s ease;
+}
+
+/* BUTTON HOVER */
+
+.details-btn:hover{
+transform:translateY(-3px);
+box-shadow:
+0 15px 40px rgba(123,77,166,.4),
+0 0 20px rgba(202,168,76,.5);
+background:linear-gradient(45deg,#8e63bd,#d6b760);
+}
+
+/* OPEN STATE */
+
+.open .seal{
+transform:translateX(-50%) scale(0);
+opacity:0;
+}
+
+.open .flap{
+transform:rotateX(-180deg);
+}
+
+.open .invite{
+transform:translate(-50%,-50%) rotateX(0);
+}
+
+/* MUTE BUTTON */
+
+.mute{
+position:fixed;
+bottom:20px;
+right:20px;
+border-radius:30px;
+padding:10px 16px;
+background:#7b4da6;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:480px){
+
+.envelope{
+width:260px;
+}
+
+.invite{
+width:90vw;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="petals"></div>
+
+<div class="scene">
+
+<div class="envelope" onclick="openInvite()">
+
+<div class="body"></div>
+<div class="flap"></div>
+
+<div class="seal">E&I</div>
+
+<div class="invite">
+
+<div class="gold">Ekram & Isahak</div>
+
+<p style="margin-top:20px">
+Together with their families<br>
+invite you to celebrate their wedding
+</p>
+
+<h3 style="margin-top:25px">March 22, 2026</h3>
+
+<p>2:00 PM</p>
+
+<p style="margin-top:20px">
+Orchid Event Venue<br>
+25748 104th Ave SE<br>
+Kent, Washington 98030
+</p>
+
+<a href="https://theknot.com/ekramandisahak" target="_blank" class="details-btn">
+Join Our Celebration
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<button class="mute" onclick="toggleMute()">🔊</button>
+
+<audio id="music" loop>
+<source src="ekram_isahak_wedding_music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* OPEN INVITE */
+
+let opened=false;
+
+function openInvite(){
+
+if(!opened){
+
+document.querySelector(".envelope").classList.add("open");
+
+opened=true;
+
+}
+
+}
+
+/* PETALS */
+
+for(let i=0;i<35;i++){
+
+let p=document.createElement("div");
+
+p.className="petal";
+
+p.style.left=Math.random()*100+"vw";
+
+p.style.animationDuration=6+Math.random()*6+"s";
+
+p.style.top=Math.random()*-200+"px";
+
+document.body.appendChild(p);
+
+}
+
+/* MUTE TOGGLE */
+
+function toggleMute(){
+
+let music=document.getElementById("music");
+
+let btn=document.querySelector(".mute");
+
+music.muted=!music.muted;
+
+btn.innerText=music.muted ? "🔇" : "🔊";
+
+}
+
+/* PLAY MUSIC AFTER FIRST INTERACTION */
+
+let musicStarted = false;
+
+function startMusic(){
+
+if(!musicStarted){
+
+let music = document.getElementById("music");
+
+music.play().catch(()=>{});
+
+musicStarted = true;
+
+}
+
+}
+
+document.addEventListener("click", startMusic);
+document.addEventListener("touchstart", startMusic);
+
+</script>
+
+</body>
+</html>
